@@ -33,7 +33,7 @@ export const SplashScreen = ({ onComplete }: SplashScreenProps) => {
 
   return (
     <div 
-      className={`fixed inset-0 z-50 bg-gradient-to-br from-primary via-primary/90 to-accent flex items-center justify-center transition-opacity duration-500 ${
+      className={`fixed inset-0 z-50 bg-gradient-to-br from-primary via-primary to-accent flex items-center justify-center transition-opacity duration-500 ${
         stage === 3 ? 'opacity-0' : 'opacity-100'
       }`}
     >
