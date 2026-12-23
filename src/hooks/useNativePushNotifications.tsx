@@ -46,6 +46,8 @@ export const useNativePushNotifications = () => {
   };
 
   const initializePushNotifications = async () => {
+    if (!Capacitor.isNativePlatform()) return;
+
     try {
       // Request permission
       const permission = await PushNotifications.requestPermissions();
@@ -63,6 +65,8 @@ export const useNativePushNotifications = () => {
   };
 
   useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+
     // On success, get token
     PushNotifications.addListener('registration', (token: Token) => {
       console.log('Push registration success, token: ' + token.value);
@@ -94,6 +98,8 @@ export const useNativePushNotifications = () => {
   }, []);
 
   const sendLocalNotification = async (title: string, body: string) => {
+    if (!Capacitor.isNativePlatform()) return;
+
     try {
       await PushNotifications.createChannel({
         id: 'safeguard',

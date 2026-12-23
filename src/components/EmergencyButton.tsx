@@ -9,7 +9,7 @@ interface EmergencyButtonProps {
 
 export const EmergencyButton = ({ onEmergencyActivate }: EmergencyButtonProps) => {
   const [isPressed, setIsPressed] = useState(false);
-  const [pressTimer, setPressTimer] = useState<NodeJS.Timeout | null>(null);
+  const [pressTimer, setPressTimer] = useState<ReturnType<typeof setTimeout> | null>(null);
   const { toast } = useToast();
 
   const handlePressStart = () => {
